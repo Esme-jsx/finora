@@ -1,0 +1,23 @@
+:root {
+  --color-primary: #173c37;
+  --color-secondary: #397c6a;
+  --color-accent: #e0c58a;
+  --color-background: #edf3ef;
+  --color-white: #ffffff;
+  --color-text: #24332e;
+}
+
+/* Global box sizing */
+* {
+  box-sizing: border-box;
+}
+
+/* Body styling */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+

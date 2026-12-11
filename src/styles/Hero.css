@@ -1,0 +1,39 @@
+.hero {
+  background-color: var(--color-primary);
+  padding: 80px 40px;
+}
+
+.hero-eyebrow {
+  color: var(--color-accent);
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.hero-title {
+  color: var(--color-white);
+  font-size: 48px;
+  font-weight: bold;
+}
+
+.hero-description {
+  color: var(--color-white);
+  font-size: 18px;
+  max-width: 550px;
+  line-height: 1.6;
+}
+
+.hero-cta {
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  padding: 14px 24px;
+  border-radius: 6px;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.hero-cta:hover {
+  background-color: #ffe1a1;
+}
