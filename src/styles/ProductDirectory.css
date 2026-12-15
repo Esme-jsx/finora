@@ -31,6 +31,46 @@
   padding: 40px;
 }
 
+.category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.category-filters button {
+  background-color: #ffffff;
+  color: #234c3b;
+  border: 1px solid #d5dfd8;
+  border-radius: 30px;
+  padding: 10px 24px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.category-filters button:hover {
+  background-color: #e8f0eb;
+  border-color: #234c3b;
+}
+
+.category-filters button.isSelected {
+  background-color: #234c3b;
+  color: #ffffff;
+  border-color: #234c3b;
+}
+
+.category-filters button:active {
+  transform: scale(0.97);
+}
+
+.category-filters button:focus-visible {
+  outline: 2px solid #234c3b;
+  outline-offset: 3px;
+}
+
 /* tablet */
 @media (max-width: 768px) {
   .product-grid {

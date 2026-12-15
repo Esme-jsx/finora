@@ -3,7 +3,7 @@ import "../styles/Header.css";
 function Header() {
   return (
     <header className="site-header">
-      <p className="site-brand">Horizon Credit Union</p>
+      <p className="site-brand">Finora | Financial Services</p>
 
       <nav aria-label="Main navigation" className="site-nav">
         <ul className="nav-list">
