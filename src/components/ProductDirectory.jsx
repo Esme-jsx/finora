@@ -5,6 +5,7 @@ import { useState } from "react";
 function ProductDirectory({ products }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
+  const [sortOption, setSortOption] = useState("default");
 
   const activeProducts = products.filter((product) => product.active);
 
@@ -18,8 +19,35 @@ function ProductDirectory({ products }) {
     (product) => product.featured
   );
 
+  const sortedProducts = [...filteredProducts];
+
+  if (sortOption === "name-asc") {
+    sortedProducts.sort((a, b) => a.name.localeCompare(b.name));
+  } else if (sortOption === "name-desc") {
+    sortedProducts.sort((a, b) => b.name.localeCompare(a.name));
+  } else if (sortOption === "rate-asc") {
+    sortedProducts.sort((a, b) => a.interestRate - b.interestRate);
+  } else if (sortOption === "rate-desc") {
+    sortedProducts.sort((a, b) => b.interestRate - a.interestRate);
+  }
+
   return (
     <section className="product-directory">
+      <label htmlFor="product-sort">Sort by: </label>
+      <select
+        id="product-sort"
+        value={sortOption}
+        onChange={(e) => setSortOption(e.target.value)}
+      >
+        <option value="default">Default order</option>
+        <option value="name-asc">Name: A-Z</option>
+        <option value="name-desc">Name: Z-A</option>
+        <option value="rate-asc">Interest rate: Low to High</option>
+        <option value="rate-desc">Interest rate: High to Low</option>
+      </select>
+
+      <p>Selected sorting: {sortOption}</p>
+
       {hasFeaturedProducts && (
         <p className="promo-banner">Explore Our Featured Products!</p>
       )}
@@ -60,15 +88,15 @@ function ProductDirectory({ products }) {
         Explore Our Products
       </h2>
       <p className="product-count">
-        {filteredProducts.length}{" "}
-        {filteredProducts.length === 1
+        {sortedProducts.length}{" "}
+        {sortedProducts.length === 1
           ? "product available"
           : "products available"}
       </p>
 
-      {filteredProducts.length > 0 ? (
+      {sortedProducts.length > 0 ? (
         <div className="product-grid">
-          {filteredProducts.map((product) => (
+          {sortedProducts.map((product) => (
             <ProductCard
               key={product.id}
               name={product.name}
